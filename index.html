@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toss — Live Interactive Prototype</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="description" content="Interactive prototype of Toss ephemeral photo sharing: Mobile App, Guest Web Fallback, Magic Hour, Expiry Purge, and Phase 2 B2B Preview." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/studio.css" />
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/guest.css" />
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <span class="studio-wordmark">Toss</span>
+      <span class="studio-badge">Live Prototype · Product Spec Build</span>
+    </div>
+
+    <nav class="studio-tabs" aria-label="Prototype views">
+      <button class="studio-tab active" data-studio-mode="mobile">Mobile App (Host)</button>
+      <button class="studio-tab" data-studio-mode="guest">Guest Web (Priya)</button>
+      <button class="studio-tab" data-studio-mode="side-by-side">Side-by-Side Loop</button>
+      <button class="studio-tab studio-tab--b2b" data-studio-mode="b2b">Phase 2 · B2B Portal</button>
+    </nav>
+
+    <div class="studio-actions">
+      <button class="studio-btn" id="toggle-drawer-btn">Demo Controls</button>
+      <button class="studio-btn studio-btn--ember" id="reset-demo-btn">Reset Demo</button>
+    </div>
+  </header>
+
+  <div class="studio-layout" id="studio-layout">
+    <main class="studio-stage" id="studio-stage"></main>
+
+    <aside class="demo-drawer" aria-label="Demo controls">
+      <div class="drawer-section">
+        <div class="drawer-title">Time Machine</div>
+        <p class="drawer-desc">Jump an album through countdown alerts, Magic Hour, Pass 1 purge (un-kept photos return 404), and Pass 2 key shred.</p>
+        <select class="drawer-select" id="tm-album-select" aria-label="Select album for Time Machine"></select>
+        <div class="tm-grid">
+          <button class="tm-btn" data-tm-stage="normal">Reset 2d 4h</button>
+          <button class="tm-btn" data-tm-stage="24h">Jump T-24h</button>
+          <button class="tm-btn" data-tm-stage="6h">Jump T-6h</button>
+          <button class="tm-btn tm-btn--amber" data-tm-stage="magic_hour">Magic Hour (&lt;1h)</button>
+          <button class="tm-btn tm-btn--danger" data-tm-stage="expire_pass1">Expire (Pass 1)</button>
+          <button class="tm-btn tm-btn--danger" data-tm-stage="purge_pass2">Purge Key (Pass 2)</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-title">Guest Web Target</div>
+        <select class="drawer-select" id="guest-album-select" aria-label="Select album for Guest Web"></select>
+        <div class="drawer-toggle-row">
+          <span id="fomo-variant-label">Blurred FOMO Wall</span>
+          <button class="switch-pill on" id="fomo-variant-switch" aria-label="Toggle Blurred FOMO Wall vs Open Grid"></button>
+        </div>
+        <div style="font-size:11px;color:var(--twilight);margin-top:4px;line-height:1.45;">
+          Switch between the Asymmetric Blurred FOMO Wall (UX docs) and the Open Grid + Nudge (Phase 10 spec).
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-title">Network &amp; Offline Queue</div>
+        <div class="drawer-toggle-row">
+          <span>Airplane Mode (queue uploads)</span>
+          <button class="switch-pill" id="offline-switch" aria-label="Toggle offline mode"></button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-title">Live Event Log</div>
+        <div class="drawer-status-log" id="demo-log">
+          <div>[ready] Prototype server connected</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="studio-modal-backdrop hidden" id="studio-modal-backdrop">
+    <div class="studio-modal" role="dialog" aria-modal="true">
+      <div class="studio-modal__head">
+        <div class="studio-modal__title" id="studio-modal-title">Preview</div>
+        <button class="studio-modal__close" id="studio-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="studio-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/studio.js"></script>
+</body>
+</html>

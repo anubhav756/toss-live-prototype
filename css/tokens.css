@@ -1,0 +1,81 @@
+/* Toss Brand Design Tokens (from docs/planning/toss_ux_flows_and_screens.html & toss_uat_plan.html) */
+:root {
+  /* Core brand palette */
+  --deadly: #111144;
+  --royal: #223382;
+  --tan: #DAD1C8;
+  --ember: #C4793A;
+  --ember-hover: #D48848;
+  --ember-soft: rgba(196, 121, 58, 0.14);
+  --twilight: #7885B5;
+  --twilight-dim: #4A5580;
+
+  /* Night mode surfaces (Mobile default) */
+  --night-bg: #0E1230;
+  --night-card: #141830;
+  --night-card-deep: #090920;
+  --night-border: #1E2B52;
+
+  /* Day mode surfaces (Mobile toggleable + Guest Web always) */
+  --day-bg: #FAF5EE;
+  --day-card: #FFFFFF;
+  --day-border: #E8E0D0;
+  --day-text: #111144;
+  --day-muted: #7A6F5D;
+
+  /* Status tokens */
+  --pass: #22C55E;
+  --pass-soft: rgba(34, 197, 94, 0.14);
+  --fail: #EF4444;
+  --fail-soft: rgba(239, 68, 68, 0.14);
+  --warn: #F59E0B;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Gradients */
+  --grad-royal: linear-gradient(155deg, #111144 0%, #223382 100%);
+  --grad-magic: linear-gradient(155deg, #1A2860 0%, #C4793A 100%);
+  --grad-wedding: linear-gradient(155deg, #DAD1C8 0%, #C4A87A 100%);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 16px;
+  --radius-swipe: 22px;
+  --radius-pill: 999px;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Mobile theme surface variables (Night by default, overridden by .theme-day) */
+.phone-frame {
+  --bg: var(--night-bg);
+  --card: var(--night-card);
+  --card-deep: var(--night-card-deep);
+  --border: var(--night-border);
+  --text: var(--tan);
+  --text-muted: var(--twilight);
+  --hero-bg: var(--grad-royal);
+  --nav-bg: #0A0D24;
+  --chip-bg: rgba(34, 51, 130, 0.28);
+}
+
+.phone-frame.theme-day {
+  --bg: var(--day-bg);
+  --card: var(--day-card);
+  --card-deep: #F3ECE0;
+  --border: var(--day-border);
+  --text: var(--day-text);
+  --text-muted: var(--day-muted);
+  --hero-bg: var(--grad-royal);
+  --nav-bg: #FFFFFF;
+  --chip-bg: rgba(17, 17, 68, 0.06);
+}

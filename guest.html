@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toss — Guest Upload</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="description" content="Toss ephemeral photo sharing — upload your candids without an account." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/studio.css" />
+  <link rel="stylesheet" href="./css/guest.css" />
+</head>
+<body class="guest-standalone-body">
+  <div class="guest-standalone-frame" id="standalone-guest-root"></div>
+  <script type="module">
+    import { apiFetch } from "./js/api.js";
+    import { onSyncBroadcast } from "./js/localBackend.js";
+    import { createGuestController } from "./js/guest.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug") || "neha-kabir-udaipur";
+    const root = document.getElementById("standalone-guest-root");
+    let currentState = null;
+
+    function syncTitle() {
+      const alb = (currentState?.albums || []).find((a) => a.slug === slug);
+      document.title = alb ? `${alb.title} — Toss` : "Toss — Guest Upload";
+    }
+
+    const guestCtrl = createGuestController({
+      container: root,
+      getState: () => currentState,
+      getSlug: () => slug,
+      getFomoVariant: () => localStorage.getItem("toss_fomo_variant") || "blurred",
+      onRefreshState: async () => {
+        currentState = await apiFetch("/api/state");
+        syncTitle();
+        guestCtrl.render();
+      },
+      onClaimDeepLink: async () => {
+        const guestToken = currentState?.guest_session?.token || "";
+        await apiFetch("/api/deeplink/claim", {
+          method: "POST",
+          body: JSON.stringify({ album_slug: slug, guest_token: guestToken }),
+        });
+        window.location.href = `./index.html?claimed=${encodeURIComponent(slug)}`;
+      },
+      onLog: () => {},
+    });
+
+    onSyncBroadcast(async () => {
+      currentState = await apiFetch("/api/state");
+      syncTitle();
+      guestCtrl.render();
+    });
+
+    (async () => {
+      currentState = await apiFetch("/api/state");
+      syncTitle();
+      guestCtrl.render();
+    })();
+  </script>
+</body>
+</html>
